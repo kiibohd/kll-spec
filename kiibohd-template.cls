@@ -244,7 +244,7 @@
 		{\begin{tikzpicture}[remember picture, overlay]
 			\draw[fill=grey] (0,0) rectangle
 			(\paperwidth+0.9cm,2.3cm); % Not sure why I need the 0.9cm
-			\node[anchor=west,xshift=1.15cm,yshift=1.15cm]{\color{white}\href{http://\@urlname}{\@urlname}};
+			\node[anchor=west,xshift=1.15cm,yshift=1.15cm]{\color{white}\href{https://\@urlname}{\@urlname}};
 			\node[anchor=north,xshift=\paperwidth/2,yshift=1.45cm]{\color{white}\thepage};
 			\node[anchor=east,xshift=\paperwidth-1.15cm,yshift=1.15cm]{\color{white}\@docrev~\@date};
 			\end{tikzpicture}

@@ -4,6 +4,8 @@ The Keyboard Layout Language specification defines key mappings and actions for 
 
 ## Read the specification
 
+- [Kiibohd project site](https://kiibohd.com/)
+- [Original Input Club KLL article (Wayback Machine)](https://web.archive.org/web/20190414040517/https://input.club/kll/)
 - [Latest stable PDF](https://github.com/kiibohd/kll-spec/releases/latest)
 - [Published revisions and previews](https://github.com/kiibohd/kll-spec/releases)
 - [PDF artifacts from GitHub Actions builds](https://github.com/kiibohd/kll-spec/actions/workflows/pdf.yml)
