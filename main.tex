@@ -13,11 +13,11 @@
  %  - FIXME is another highlighting tag :D
 
 
-\title{KLL Spec v0.4}
+\title{KLL Spec v0.4.1}
 \titlename{Keyboard Layout Language Spec}
 \author{HaaTa - Jacob Alexander}
 \email{haata@kiibohd.com}
-\docrev{DRAFT - 0.4}
+\docrev{DRAFT - 0.4.1}
 \urlname{kiibohd.com}
 
 %%% Titlepage %%%
@@ -37,6 +37,7 @@
 	\vhEntry{0.3c}{2015-09-29}{HaaTa}{Adding soft replacement}
 	\vhEntry{0.3d}{2015-10-17}{HaaTa}{Adding more consumer control codes}
 	\vhEntry{0.4}{2015-05-19}{HaaTa}{Adding key state scheduling}
+	\vhEntry{0.4.1}{2026-12-12}{Kiibohd contributors}{Correct Consumer Control code examples}
 \end{versionhistory}
 
 %%% Tables %%%
@@ -730,10 +731,10 @@ Similar to USB Codes (Section \ref{subsec:USB_Code}), Consumer Control Codes can
 It is important to note that there is no support for sequences, combinations or ranges of Consumer Control Codes.
 
 \begin{lstlisting}
-<trigger> : CON0xB0;
-<trigger> : CON176;
-<trigger> : CON"Play";
-<trigger> : CON"play"; # Same as previous
+<trigger> : CONS0xB0;
+<trigger> : CONS176;
+<trigger> : CONS"Play";
+<trigger> : CONS"play"; # Same as previous
 \end{lstlisting}
 
 Refer to Section \ref{chpt:ConsCodeTable} for the complete list of Consumer Control Codes.
