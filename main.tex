@@ -1290,6 +1290,17 @@ While this still works, capability syntax is a bit limiting as it does not work 
 <trigger> : LayerLatch[4]; # Latch Layer 4
 \end{lstlisting}
 
+For a physical Fn key that momentarily enables a keyboard layer, bind its
+scan code directly to the layer. Put the alternate bindings in that layer.
+
+\begin{lstlisting}
+S42 : LayerShift[1]; # Enable layer 1 while the physical Fn key is held
+\end{lstlisting}
+
+USB Keyboard usages have no generic Fn usage, so \verb|U"FN"| cannot
+express this binding. A host-specific Fn action requires a separate HID
+usage supported by the host and the firmware.
+
 
 %% Example Keymap
 \section{Example Keymap}
