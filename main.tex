@@ -377,6 +377,13 @@ S100 + S104(H)    : <result>; # Correct, holding a key
 S101 + S105(O)    : <result>; # Correct, key is not pressed
 \end{lstlisting}
 
+The native implementation checks an \texttt{O} qualifier against the current
+switch state during the same scan. For example,
+\begin{lstlisting}
+S100 + S105(O) : U"F13";
+\end{lstlisting}
+sends a tap for scan code 100 only while scan code 105 is off.
+
 
 % Key Positioning
 \subsubsection{Key Positioning}
@@ -517,6 +524,44 @@ U"a" (52) : <result>; # 52% press
 
 If the keyboard is not analog, any trigger with an analog trigger will be ignored.
 And inversely, if the Scan Code/USB Code maps to an analog key, a normal press/release trigger will be ignored.
+
+\paragraph{Native depth edges and completed-press intent.}
+The Rust KLL compiler supports explicit depth edges on scan codes.
+\texttt{DepthPress} fires when the previous travel sample is below the threshold
+and the new sample reaches or exceeds it. \texttt{DepthRelease} fires when
+travel crosses the same boundary in the opposite direction. A held key does
+not repeat a crossing. Several independently bound depths can fire on a
+single stroke.
+
+\begin{lstlisting}
+KLLAnalogFullScale = 4000;
+S1(DepthPress:30) : U"F13";
+S1(DepthPress:75) : U"F14";
+S1(DepthRelease:75) : U"F15";
+\end{lstlisting}
+
+\texttt{DepthIntentAtLeast} and \texttt{DepthIntentBelow} compare the greatest
+travel reached during the completed press. They evaluate once at the
+scanner's release point. Both bounds may qualify the same scan code, so
+maps can assign exactly one action to each non-overlapping depth band.
+
+\begin{lstlisting}
+S1(DepthIntentAtLeast:30) + S1(DepthIntentBelow:75) : U"F13";
+S1(DepthIntentAtLeast:75) : U"F14";
+\end{lstlisting}
+
+The right-hand side of the colon inside each depth specifier is a percentage
+in the range 1--100, or a KLL variable that resolves to such a percentage.
+\texttt{KLLAnalogFullScale} is a positive integer in 1--32767 that describes the
+hardware's full-scale travel reference. The native compiler defaults to 100
+units and rounds fractional thresholds up to a device unit.
+Depth conditions require firmware with calibrated analog samples.
+Completed-press conditions also require peak-travel reporting from the scanner.
+
+In the native runtime a bare numeric analog specifier remains a level
+condition. Digital press and release bindings can coexist with the named
+depth triggers. An implicit USB key result from a named depth event is
+pressed and then released in the next result combo.
 
 
 % LED Indicator Code
