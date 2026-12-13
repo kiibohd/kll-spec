@@ -1,35 +1,29 @@
-KLL Spec - Keyboard Layout Language
-===================================
+# KLL Spec
 
-[![Visit our IRC channel](https://kiwiirc.com/buttons/irc.freenode.net/input.club.png)](https://kiwiirc.com/client/irc.freenode.net/#input.club)
+The Keyboard Layout Language specification defines key mappings and actions for keyboard firmware. Discuss the specification and ask questions in the [Input Club Discord](https://discord.gg/GACJa4f).
 
-[Visit our Discord Channel](https://discord.gg/GACJa4f)
+## Read the specification
 
+- [Latest stable PDF](https://github.com/kiibohd/kll-spec/releases/latest)
+- [Published revisions and previews](https://github.com/kiibohd/kll-spec/releases)
+- [PDF artifacts from GitHub Actions builds](https://github.com/kiibohd/kll-spec/actions/workflows/pdf.yml)
 
-KLL Spec
---------
+The revision history in the document also records drafts that have no standalone source snapshot in the public repository. The release archive lists the revisions available as individual PDFs.
 
-[github](https://github.com/kiibohd/kll-spec) has the master copy of the [KLL Spec](https://input.club/kll/).
+## Generate the PDF
 
-For convenience there are up-to-date copies are available.
-* [![Build Status](https://travis-ci.org/kiibohd/kll-spec.svg?branch=0.5)](https://travis-ci.org/kiibohd/kll-spec) [0.5 - *Stable*](https://github.com/kiibohd/kll-spec/releases/latest)
+Install `latexmk` and TeX Live. On Ubuntu, the CI build uses these packages:
 
-PDFs are available through [GitHub Releases](https://github.com/kiibohd/kll-spec/releases) - [Latest](https://github.com/kiibohd/kll-spec/releases/latest)
-
-
-Generating
-----------
-
-```bash
-mkdir build; cd build
-cmake ..
-make
+```sh
+sudo apt-get install latexmk texlive-fonts-extra texlive-latex-extra
 ```
 
-**NOTE**: Uses a lot of LaTex extra packages. It is more than likely you'll be missing some. See [.travis.yml](.travis.yml) for a possible set of required packages.
+From the repository root, run:
 
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main.tex
+```
 
-Suggestions/Features/Fixes
---------------------------
+Open `build/main.pdf`. Add `-pvc` to rebuild as you edit the source.
 
-Completely welcome :D
+GitHub Actions uploads the PDF for branch and PR builds and attaches it to GitHub Releases for tags beginning with `v` and a digit. For example, `v0.5.8` produces `kll-spec-v0.5.8.pdf`. Tags such as `v0.5.8-rc.1` publish as prereleases.

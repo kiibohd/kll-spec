@@ -1,0 +1,60 @@
+name: Build KLL spec PDF
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v[0-9]*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install TeX Live and latexmk
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y latexmk texlive-fonts-extra texlive-latex-extra
+      - name: Build PDF
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main.tex
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: kll-spec-pdf
+          path: build/main.pdf
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: kll-spec-pdf
+      - name: Attach PDF to the tagged GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          pdf="kll-spec-$tag.pdf"
+          mv main.pdf "$pdf"
+          if assets=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); then
+            if ! grep -Fxq -- "$pdf" <<< "$assets"; then
+              gh release upload "$tag" "$pdf" --repo "$GITHUB_REPOSITORY"
+            fi
+          else
+            flags=()
+            if [[ "$tag" == *-* ]]; then
+              flags+=(--prerelease --latest=false)
+            fi
+            gh release create "$tag" "$pdf" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "KLL Spec $tag" --notes "PDF built from $tag." "${flags[@]}"
+          fi
