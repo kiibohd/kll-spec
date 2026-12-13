@@ -8,17 +8,17 @@ The Keyboard Layout Language specification defines key mappings and actions for 
 - [Published revisions and previews](https://github.com/kiibohd/kll-spec/releases)
 - [PDF artifacts from GitHub Actions builds](https://github.com/kiibohd/kll-spec/actions/workflows/pdf.yml)
 
-The revision history in the document also records drafts that have no standalone source snapshot in the public repository. The release archive lists the revisions available as individual PDFs.
+The public Git history has standalone sources from 0.3a onward. The document also records 0.1, 0.2, 0.2a, 0.2b, 0.2c, 0.3, 0.3c, and 0.5.4, whose standalone sources are absent from the public repository.
 
 ## Generate the PDF
 
-Install `latexmk` and TeX Live. On Ubuntu, the CI build uses these packages:
+Install `latexmk` and TeX Live. On Ubuntu, use the same packages as CI.
 
 ```sh
 sudo apt-get install latexmk texlive-fonts-extra texlive-latex-extra
 ```
 
-From the repository root, run:
+Build from the repository root.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main.tex
