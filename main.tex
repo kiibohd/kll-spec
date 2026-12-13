@@ -541,9 +541,10 @@ S1(DepthRelease:75) : U"F15";
 \end{lstlisting}
 
 \texttt{DepthIntentAtLeast} and \texttt{DepthIntentBelow} compare the greatest
-travel reached during the completed press. They evaluate once at the
-scanner's release point. Both bounds may qualify the same scan code, so
-maps can assign exactly one action to each non-overlapping depth band.
+travel reached during the completed press. The press must first reach the
+scanner's actuation point. The conditions evaluate once at the scanner's
+release point. Both bounds may qualify the same scan code, so maps can
+assign exactly one action to each non-overlapping depth band.
 
 \begin{lstlisting}
 S1(DepthIntentAtLeast:30) + S1(DepthIntentBelow:75) : U"F13";
