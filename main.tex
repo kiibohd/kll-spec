@@ -13,11 +13,11 @@
  %  - FIXME is another highlighting tag :D
 
 
-\title{KLL Spec v0.5.8.1}
+\title{KLL Spec v0.5.9}
 \titlename{Keyboard Layout Language Spec}
 \author{HaaTa - Jacob Alexander}
 \email{haata@kiibohd.com}
-\docrev{0.5.8.1}
+\docrev{0.5.9}
 \urlname{kiibohd.com}
 
 %%% Titlepage %%%
@@ -47,6 +47,7 @@
 	\vhEntry{0.5.7}{2019-02-03}{HaaTa}{Adding clearactive replace state}
 	\vhEntry{0.5.8}{2026-12-12}{Kiibohd contributors}{Depth crossings, completed-press intent, and unpressed switch qualifiers}
 	\vhEntry{0.5.8.1}{2026-12-12}{Kiibohd contributors}{Correct Consumer Control code examples}
+	\vhEntry{0.5.9}{2026-12-13}{Kiibohd contributors}{Clarify multi-crossing ordering, hysteresis, and digital/analog action ownership}
 \end{versionhistory}
 
 %%% Tables %%%
@@ -560,6 +561,11 @@ hardware's full-scale travel reference. The native compiler defaults to 100
 units and rounds fractional thresholds up to a device unit.
 Depth conditions require firmware with calibrated analog samples.
 Completed-press conditions also require peak-travel reporting from the scanner.
+
+When a single scan crosses multiple \texttt{DepthPress} thresholds on the same switch, firmware evaluates them deterministically from shallowest to deepest.
+When a single scan crosses multiple \texttt{DepthRelease} thresholds on the same switch, firmware evaluates them deterministically from deepest to shallowest.
+Firmware enforces minimum hysteresis around analog thresholds so sensor noise near a boundary cannot chatter.
+Action ownership between digital bindings and analog depth or completed-press intent triggers is explicit: unless a layer clears or shadows the switch's digital binding (consume-digital ownership), analog crossing triggers coexist with the switch's digital press and release binding.
 
 In the native runtime a bare numeric analog specifier remains a level
 condition. Digital press and release bindings can coexist with the named
